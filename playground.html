@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Interactive creative coding experiments by Melody Kuo."><title>Interactive Playground | Melody Kuo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"><script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="styles.css?v=20261205-play-first"><script src="script.js?v=20261120-progressive-reveal" defer></script></head>
+<body class="project-page" style="--accent:#ffd24d"><a class="skip-link" href="#final">Skip to case study</a><header class="site-header"><a class="wordmark" href="index.html">Melody Kuo</a><nav aria-label="Project navigation"><a href="index.html#work">All work</a><a href="index.html#about">About</a><a href="playground.html" aria-current="page">Play</a><a href="mailto:melody871114@gmail.com">Contact</a></nav></header>
+<main>
+<article class="case-shell piano-case">
+  <section class="case-section story-final piano-opening" id="final" data-chapter="Playable prototype">
+    <h1>Rainbow Piano</h1>
+    <p class="piano-case-lede">I built this browser piano for beginners ages 4–8. The same colors carry from the piano keys to the song guide, so a child can try a familiar melody before learning to read music.</p>
+    <iframe class="play-frame" src="playground/index.html?v=20261205-play-first" title="Playable Mini Rainbow Piano" loading="eager"></iframe>
+    <p class="piano-demo-scope">DES 427 · Interaction design and vanilla JavaScript · Not yet usability tested with children</p>
+    <div class="piano-principles reveal" aria-label="Rainbow Piano learning design principles">
+      <article><span>01</span><h3>One action</h3><p>Press one key and hear one note. The first interaction stays simple enough for a child to explore without instructions.</p></article>
+      <article><span>02</span><h3>Repeated cue</h3><p>The same color follows each note across the key, note guide, and song sheet, reducing memory load.</p></article>
+      <article><span>03</span><h3>Guided practice</h3><p>A familiar song moves the child from open play into a sequence they can follow and repeat.</p></article>
+    </div>
+    <div class="piano-evidence-board reveal" aria-label="Rainbow Piano interaction evidence">
+      <div class="piano-evidence-copy">
+        <p class="eyebrow">Interaction evidence</p>
+        <h3>One interaction path connects keyboard, touch, sound, and visual feedback.</h3>
+        <p>The working prototype uses the same note mapping for every input method, so a beginner can test one action, receive immediate confirmation, and repeat it in the song guide.</p>
+      </div>
+      <article><span>Input</span><h4>One function, three input paths</h4><p>Keyboard, mouse, and touch events all trigger the same note function, keeping the sound and active-key state consistent across devices.</p></article>
+      <article><span>Feedback</span><h4>Audio, color, and live status</h4><p>Each action restarts the matching audio file, colors the active key, and updates a live note label for immediate cause-and-effect feedback.</p></article>
+      <article><span>Practice</span><h4>Song guide with explicit controls</h4><p>The color-coded song sheet opens from a labeled button, closes from its own control or Escape, and turns free play into a repeatable sequence.</p></article>
+    </div>
+  </section>
+  <section class="case-section piano-audience" id="audience" data-chapter="Audience">
+    <div class="aqua-section-heading reveal"><p class="eyebrow">Audience and design problem</p><h2>Make the first interaction playable before it becomes instructional.</h2></div>
+    <p class="reveal">Large targets, immediate sound, familiar keyboard letters, and a recognizable song let a child experiment before needing to understand music notation. The design assumes learning begins with play, not a rule sheet.</p>
+  </section>
+  <section class="case-section piano-learning-system" id="decisions" data-chapter="Design decisions">
+    <div class="aqua-section-heading reveal"><p class="eyebrow">Design decisions</p><h2>One color language connects the instructions, piano, and song sheet.</h2></div>
+    <div class="piano-learning-grid reveal">
+      <figure><img src="playground/imgs/note.webp" alt="Rainbow Piano guide mapping keyboard letters to colorful musical notes"><figcaption>Keyboard guide · D–L maps to the C–B scale</figcaption></figure>
+      <figure><img src="playground/imgs/musicSheet.webp" alt="Twinkle Twinkle Little Star color-coded song sheet"><figcaption>Practice sheet · Twinkle Twinkle Little Star</figcaption></figure>
+    </div>
+  </section>
+  <section class="case-section" id="process" data-chapter="Design process">
+    <div class="aqua-section-heading reveal"><p class="eyebrow">Design process</p><h2>One mapping connects every part of the experience.</h2></div>
+    <div class="story-sequence reveal"><figure><span>01</span><figcaption><strong>Map the controls.</strong> Assign seven familiar keyboard letters to the C–B scale so the child does not need a real piano layout first.</figcaption></figure><figure><span>02</span><figcaption><strong>Repeat the visual cue.</strong> Give each note the same color across the keys, instructions, and feedback.</figcaption></figure><figure><span>03</span><figcaption><strong>Add guided practice.</strong> Use a color-coded familiar song so children can move from experimenting to following a sequence.</figcaption></figure></div>
+  </section>
+  <section class="case-section" id="reflection" data-chapter="Next step">
+    <div class="story-split reveal"><div><p class="eyebrow">Next step · planned usability study</p><h2>Test whether children can move from discovery to a short song without adult explanation.</h2></div><p>This study has not been conducted yet. The plan separates three learning moments so future observations can show where the interface supports understanding and where a child needs help.</p></div>
+    <div class="piano-test-plan reveal" aria-label="Planned Rainbow Piano child usability study">
+      <article>
+        <span>Task 01 · Discover</span>
+        <h3>Make the piano respond.</h3>
+        <p class="piano-test-prompt">Prompt: “Show me what you think you can do here.”</p>
+        <dl><div><dt>Observe</dt><dd>Whether the child tries a colored key, keyboard letter, or waits for instructions.</dd></div><div><dt>Evidence to record</dt><dd>First action, hesitation, input choice, and response to sound and active-key feedback.</dd></div></dl>
+      </article>
+      <article>
+        <span>Task 02 · Match</span>
+        <h3>Find one note from the guide.</h3>
+        <p class="piano-test-prompt">Prompt: “Can you play the blue G note?”</p>
+        <dl><div><dt>Observe</dt><dd>Whether color, note name, and keyboard letter work together or compete.</dd></div><div><dt>Evidence to record</dt><dd>Which cue the child follows, corrections made, and whether the mapping is remembered once.</dd></div></dl>
+      </article>
+      <article>
+        <span>Task 03 · Sequence</span>
+        <h3>Play the first song phrase.</h3>
+        <p class="piano-test-prompt">Prompt: “Try the first line of Twinkle Twinkle.”</p>
+        <dl><div><dt>Observe</dt><dd>Whether the child can move between the song sheet and keys without losing place.</dd></div><div><dt>Evidence to record</dt><dd>Stops, repeated notes, guide switching, and whether color becomes the only usable cue.</dd></div></dl>
+      </article>
+    </div>
+    <p class="piano-research-status reveal"><strong>Research status · Planned</strong><span>No participant findings or learning outcomes are claimed yet. Testing should include caregiver consent, age-appropriate prompts, and observation without coaching.</span></p>
+  </section>
+</article>
+<a class="next-project" href="index.html#work" style="--next-accent:#9cdeff"><div class="next-project-copy"><p class="eyebrow">Return</p><h2>Selected Work</h2><p>Go back to the complete portfolio.</p></div><div class="next-project-image piano-return-preview" aria-hidden="true"><span style="--key:#ff9fb3"></span><span style="--key:#ffd08a"></span><span style="--key:#fff59d"></span><span style="--key:#9be7a3"></span><span style="--key:#8ee7ff"></span><span style="--key:#a6c8ff"></span><span style="--key:#bca7ff"></span></div></a></main></body></html>
