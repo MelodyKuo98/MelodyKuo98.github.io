@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Rainbow Piano</title>
+  <link rel="stylesheet" href="style.css?v=20261205-play-first">
+  <script src="sketch.js?v=20261112-mobile-access" defer></script>
+</head>
+<body>
+  <main class="piano-app">
+    <section class="piano-copy">
+      <h1>Play a note</h1>
+      <p>Tap or click a piano key, or use its letter on your keyboard.</p>
+      <div class="now-playing" aria-live="polite">
+        <span>Now playing</span>
+        <strong data-now-playing>Choose a note</strong>
+      </div>
+      <button class="song-toggle" type="button" data-song-toggle aria-expanded="false">Open song guide</button>
+    </section>
+
+    <section class="piano-scene" aria-label="Interactive rainbow piano">
+      <div class="music-lines" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+        <span class="music-note note-one">♪</span>
+        <span class="music-note note-two">♫</span>
+        <span class="music-note note-three">♪</span>
+      </div>
+      <div class="piano-keys" role="group" aria-label="Piano keys">
+        <button class="piano-key" aria-label="Play note C with keyboard key D" style="--key-color:#ffadad" data-key="d" data-note="C" data-audio="pianoSound/piano_C.mp3"><span>D</span><small>C</small></button>
+        <button class="piano-key" aria-label="Play note D with keyboard key F" style="--key-color:#ffd6a5" data-key="f" data-note="D" data-audio="pianoSound/piano_D.mp3"><span>F</span><small>D</small></button>
+        <button class="piano-key" aria-label="Play note E with keyboard key G" style="--key-color:#fdffb6" data-key="g" data-note="E" data-audio="pianoSound/piano_E.mp3"><span>G</span><small>E</small></button>
+        <button class="piano-key" aria-label="Play note F with keyboard key H" style="--key-color:#caffbf" data-key="h" data-note="F" data-audio="pianoSound/piano_F.mp3"><span>H</span><small>F</small></button>
+        <button class="piano-key" aria-label="Play note G with keyboard key J" style="--key-color:#9bf6ff" data-key="j" data-note="G" data-audio="pianoSound/piano_G.mp3"><span>J</span><small>G</small></button>
+        <button class="piano-key" aria-label="Play note A with keyboard key K" style="--key-color:#a0c4ff" data-key="k" data-note="A" data-audio="pianoSound/piano_A.mp3"><span>K</span><small>A</small></button>
+        <button class="piano-key" aria-label="Play note B with keyboard key L" style="--key-color:#bdb2ff" data-key="l" data-note="B" data-audio="pianoSound/piano_B.mp3"><span>L</span><small>B</small></button>
+      </div>
+      <p class="keyboard-hint"><span class="hint-desktop">Keyboard · D · F · G · H · J · K · L</span><span class="hint-touch">Tap any colored key</span></p>
+      <aside class="song-guide" data-song-guide role="dialog" aria-modal="true" aria-labelledby="song-guide-title" aria-hidden="true" tabindex="-1">
+        <button type="button" data-song-close aria-label="Close song guide">×</button>
+        <h2 id="song-guide-title">Twinkle Twinkle Little Star</h2>
+        <img src="imgs/musicSheet.webp" alt="Color-coded notes for Twinkle Twinkle Little Star">
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

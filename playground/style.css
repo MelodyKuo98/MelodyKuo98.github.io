@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  --ink: #17213b;
+  --yellow: #ffd24d;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { overflow-x: hidden; background: var(--yellow); color: var(--ink); }
+button { font: inherit; }
+
+.piano-app {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(240px, .65fr) minmax(0, 1.35fr);
+  overflow: hidden;
+}
+
+.piano-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  padding: clamp(34px, 6vw, 90px);
+}
+.piano-copy h1 {
+  margin: 0;
+  font: 700 3.6rem/1 Georgia, serif;
+}
+.piano-copy > p {
+  max-width: 310px;
+  margin: 30px 0 0;
+  font-size: clamp(.92rem, 1.4vw, 1.12rem);
+  line-height: 1.55;
+}
+.now-playing {
+  display: grid;
+  gap: 5px;
+  width: fit-content;
+  min-width: 180px;
+  margin-top: 44px;
+  padding: 14px 18px;
+  border: 1px solid rgba(23,33,59,.24);
+  border-radius: 999px;
+  background: rgba(255,255,255,.38);
+}
+.now-playing span { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.now-playing strong { font-size: .88rem; }
+.song-toggle {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.piano-scene {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  align-content: end;
+  padding: clamp(34px, 5vw, 76px);
+  background: #fff8e7;
+  isolation: isolate;
+}
+.piano-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(54vw, 720px);
+  aspect-ratio: 1;
+  top: -28%;
+  right: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fff, #d9efff 36%, #efdaff 70%, transparent 71%);
+  opacity: .85;
+}
+.music-lines {
+  position: absolute;
+  top: 13%;
+  left: 7%;
+  right: 4%;
+  height: 190px;
+  transform: rotate(-4deg);
+}
+.music-lines i { display: block; height: 1px; margin: 27px 0; background: rgba(23,33,59,.18); }
+.music-note { position: absolute; color: #354976; font: 3rem Georgia, serif; }
+.note-one { top: 5px; left: 16%; transform: rotate(-9deg); }
+.note-two { top: 65px; left: 56%; transform: rotate(8deg); }
+.note-three { top: 104px; right: 8%; transform: rotate(-6deg); }
+
+.piano-keys {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 7px;
+}
+.piano-key {
+  min-width: 0;
+  height: clamp(230px, 32vw, 390px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 0 8px 24px;
+  border: 1px solid rgba(23,33,59,.2);
+  border-radius: 0 0 18px 18px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 18px 26px rgba(30,39,65,.09);
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: top;
+  transition: height .12s ease, background .12s ease, transform .12s ease;
+}
+.piano-key span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--key-color); font-weight: 700; }
+.piano-key small { font-size: .65rem; font-weight: 700; opacity: .55; }
+.piano-key:hover, .piano-key:focus-visible { background: color-mix(in srgb, var(--key-color) 38%, white); }
+.piano-key:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.piano-key.is-active { height: clamp(215px, 30vw, 365px); background: var(--key-color); transform: translateY(8px); }
+.keyboard-hint { position: relative; z-index: 2; margin: 18px 0 0; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-align: center; }
+.hint-touch { display: none; }
+.song-guide {
+  position: absolute;
+  z-index: 8;
+  inset: 22px;
+  display: grid;
+  place-items: center;
+  padding: 42px 24px 24px;
+  border-radius: 28px;
+  background: rgba(255,248,231,.96);
+  box-shadow: 0 24px 70px rgba(23,33,59,.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity .25s, transform .25s, visibility .25s;
+}
+.song-guide.is-open { opacity: 1; visibility: visible; transform: none; }
+.song-guide h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font: 700 clamp(1.25rem, 2.4vw, 2rem)/1.05 Georgia, serif;
+  text-align: center;
+}
+.song-guide img { width: 100%; max-height: calc(100svh - 100px); object-fit: contain; }
+.song-guide button { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--ink); color: white; font-size: 1.3rem; cursor: pointer; }
+.song-guide button:focus-visible,
+.song-toggle:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.song-guide button:focus-visible { outline-color: #fff; }
+
+@media (hover: none), (pointer: coarse) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .001ms !important; }
+}
+
+@media (max-width: 900px) {
+  .piano-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .piano-copy { padding: 20px 18px; }
+  .piano-copy h1 { font-size: 2rem; }
+  .piano-copy > p { margin-top: 8px; }
+  .now-playing { margin-top: 12px; padding: 7px 12px; }
+  .piano-scene { padding: 22px 12px; }
+  .music-lines { top: 4%; }
+  .piano-keys { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .piano-key { height: clamp(190px, 50vw, 310px); padding-inline: 3px; }
+  .piano-key.is-active { height: clamp(178px, 47vw, 292px); }
+}
+
+@media (max-width: 560px) {
+  .music-lines { left: 4%; right: 2%; height: 140px; }
+  .music-lines i { margin: 21px 0; }
+  .music-note { font-size: 2.2rem; }
+  .piano-keys { gap: 2px; }
+  .piano-key { height: 168px; padding: 0 2px 16px; border-radius: 0 0 12px 12px; }
+  .piano-key.is-active { height: 156px; }
+  .piano-key span { width: 28px; height: 28px; font-size: .78rem; }
+  .keyboard-hint { letter-spacing: .1em; }
+  .song-guide { inset: 12px; padding: 48px 12px 18px; border-radius: 20px; }
+  .song-guide img { max-height: 320px; }
+}
