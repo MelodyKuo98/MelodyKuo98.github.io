@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Voices | Growing Through Language</title>
+    <meta name="description" content="Local-only interaction prototype for previewing multilingual family story cards." />
+    <link rel="stylesheet" href="styles.css?v=20261024-source-boundary" />
+  </head>
+  <body data-page="voices">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span><span>Growing Through Language</span></a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+        <div class="nav-links" data-nav-links>
+          <a href="index.html">Home</a>
+          <a href="reading.html">Reading &amp; Sound</a>
+          <a href="language.html">Language Support</a>
+          <a class="nav-cta" href="voices.html" aria-current="page">Family Voices</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero voices-hero">
+        <div class="container split-block">
+          <div>
+            <p class="eyebrow">Prototype sandbox</p>
+            <h1 data-edit="voices-title">Family Voices</h1>
+          </div>
+          <p data-edit="voices-intro">
+            This local interaction demo explores how a family story might become a card. It is not a live community,
+            submission service, or moderated public space.
+          </p>
+        </div>
+      </section>
+
+      <aside class="container prototype-sandbox-note" aria-label="Family Voices prototype data behavior">
+        <strong>Local-only demo</strong>
+        <span>Your text and optional image stay in this browser's local storage. They are not uploaded, reviewed, or visible to other people.</span>
+        <span>The cards already shown are fictional examples, not real family submissions.</span>
+      </aside>
+
+      <section class="section-pad">
+        <div class="container voice-layout">
+          <form class="share-form slab-card" data-story-form>
+            <p class="eyebrow">Local interaction</p>
+            <h2>Preview a story card</h2>
+            <p class="privacy-note">
+              Please do not include your child's full name, school name, address, phone number, or other private information.
+            </p>
+            <label>
+              What is one language moment you want to share?
+              <textarea name="story" required maxlength="600" placeholder="Example: My child mixed two languages today, and I realized they were using all the words they know to express one idea."></textarea>
+            </label>
+            <div class="form-row">
+              <label>
+                Who is this for?
+                <select name="role">
+                  <option>Parents</option>
+                  <option>Teachers</option>
+                  <option>Caregivers</option>
+                  <option>Everyone</option>
+                </select>
+              </label>
+              <label>
+                Choose a topic
+                <select name="topic">
+                  <option>Home Language</option>
+                  <option>Reading</option>
+                  <option>Pronunciation</option>
+                  <option>Culture</option>
+                  <option>Confidence</option>
+                  <option>Question</option>
+                  <option>Encouragement</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Display name, optional
+              <input name="name" type="text" maxlength="40" placeholder="Anonymous Parent" />
+            </label>
+            <label>
+              Add an optional image
+              <input name="image" type="file" accept="image/*" />
+            </label>
+            <button class="button primary" type="submit">Preview Locally</button>
+            <p class="panel-note">A real service would require informed consent, secure storage, moderation, reporting tools, and a clear deletion policy before accepting family stories.</p>
+          </form>
+
+          <div class="wall-panel">
+            <div class="wall-heading">
+              <p class="eyebrow">Examples + local previews</p>
+              <h2>See how the card system behaves.</h2>
+              <p>The first cards are fictional examples. Anything you preview appears only in this browser and is not submitted to anyone.</p>
+            </div>
+            <div class="story-wall" data-story-wall aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template data-story-template>
+      <article class="story-card">
+        <img alt="" hidden />
+        <span class="mini-label"></span>
+        <p class="story-text"></p>
+        <footer>
+          <span class="story-author"></span>
+          <button type="button" class="relate-button">I relate <span>0</span></button>
+        </footer>
+      </article>
+    </template>
+
+    <div class="toast" role="status" data-toast>Local preview added in this browser. Nothing was submitted or published.</div>
+
+    <footer class="site-footer">
+      <div class="container footer-layout">
+        <h2>A public story space would need consent, moderation, and privacy controls.</h2>
+        <p>This prototype demonstrates the interaction only.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
